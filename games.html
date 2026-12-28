@@ -12,7 +12,7 @@
 <main id="main">
 <section class="page-hero">
   <h1>🎮 Memory games</h1>
-  <p>Nine games that exercise different kinds of memory. Pick a level, turn the sound on 🔊, and play a few rounds each day. Your best scores are saved on this device.</p>
+  <p>Thirteen games that exercise different kinds of memory. Pick a level, turn the sound on 🔊, and play a few rounds each day. Your best scores are saved on this device.</p>
   <p class="pace-note">🌿 <strong>Every game starts in Relaxed pace</strong>: no clocks, and you study until you're ready. Switch any game to ⏱️ <strong>Timed</strong> if you want a challenge. Best scores are kept separately for each pace. The one exception is ⚡ <strong>Split Attention</strong>, which is timed by design — but it starts slowly, adjusts to you, and never times your answers.</p>
   <p class="small muted">Games are a fun way to stay mentally active. Research suggests the benefits of brain training are mostly for the skills you practise, so mix games with exercise, social time and learning new things. <a href="games-research.html">📚 See what the research says about each game type →</a></p>
 </section>
@@ -25,6 +25,11 @@
   <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-faces">🙂 Faces and Names</button>
   <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-split">⚡ Split Attention</button>
   <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-sudoku">🔢 Mini Sudoku</button>
+  <span class="tab-sep" aria-hidden="true">Card games:</span>
+  <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-sol">🂡 Solitaire</button>
+  <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-free">🂮 FreeCell</button>
+  <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-recall">🃁 Card Recall</button>
+  <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-eights">🂸 Crazy Eights</button>
   <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-progress">📈 My progress</button>
   <span class="tab-sep" aria-hidden="true">More games:</span>
   <button class="tab" role="tab" aria-selected="false" aria-controls="g-simon">🎵 Simon Tones</button>
@@ -156,6 +161,76 @@
   </div>
 </section>
 
+
+<section id="g-sol" class="panel" role="tabpanel">
+  <div class="stage">
+    <h2 style="margin-top:0">🂡 Solitaire (Klondike) <span class="pill">planning · attention</span> <span class="pill ok">untimed</span></h2>
+    <p>The classic card game. Build the four <strong>foundation</strong> piles up from Ace to King, one suit each. In the seven columns, place cards <strong>downwards in alternating colours</strong> (a red 6 on a black 7). Only a King can go into an empty column.</p>
+    <p><strong>Tap a card</strong> and it moves to the best legal spot by itself — to a foundation if it can go there. If you want to put it somewhere else, tap the card again to select it, then tap the column or pile you want. Tap the face-down stock pile to draw. There is no clock, and Undo is unlimited.</p>
+    <div class="hud"><label>Draw <select id="sol-draw"><option value="1">Draw 1 (easier)</option><option value="3">Draw 3</option></select></label>
+      <button class="btn" id="sol-new">▶ New deal</button><button class="btn ghost" id="sol-undo">↶ Undo</button><button class="btn ghost" id="sol-hint">💡 Hint</button>
+      <span class="pill" id="sol-status">–</span><span class="pill ok" id="sol-wins">Won: 0</span></div>
+    <div class="cardtable" id="sol-table"><div class="sol-top" id="sol-top"></div><div class="sol-tab" id="sol-tab"></div></div>
+    <div id="sol-result"></div>
+    <details class="explain"><summary>What is recorded?</summary><p>My progress records each <strong>win</strong> and how many <strong>moves</strong> it took. A move is any card you move, plus each draw from the stock. Fewer moves usually means fewer wasted steps, but deals differ in difficulty, so enjoy the game rather than chasing a number. Your game is saved on this device, so you can come back to it later.</p></details>
+    <p class="research-link">📚 <a href="games-research.html#cards">What the research says about card games</a>: studies find links, not proof.</p>
+  </div>
+</section>
+
+<section id="g-free" class="panel" role="tabpanel">
+  <div class="stage">
+    <h2 style="margin-top:0">🂮 FreeCell <span class="pill">planning ahead</span> <span class="pill ok">untimed</span></h2>
+    <p>All 52 cards are face up in eight columns. Build the four foundations up by suit from Ace to King. In the columns, cards go downwards in alternating colours. The four <strong>free cells</strong> at the top left can each hold one card for later.</p>
+    <p><strong>Tap a card</strong> to move it to the best spot. To move a run of cards, tap the top card of the run, then tap where it should go. How many cards you can move at once depends on your empty free cells and empty columns: (free cells + 1) × 2 for each empty column. Almost every deal can be won, so FreeCell rewards planning. Every deal has a number, so you can replay it.</p>
+    <div class="hud"><label>Deal number <input type="number" id="fc-num" min="1" max="1000000" inputmode="numeric" style="width:8rem"></label><button class="btn ghost" id="fc-go">▶ Play this deal</button>
+      <button class="btn" id="fc-new">🎲 New deal</button><button class="btn ghost" id="fc-restart">↺ Restart deal</button><button class="btn ghost" id="fc-undo">↶ Undo</button>
+      <span class="pill" id="fc-status">–</span><span class="pill ok" id="fc-wins">Won: 0</span></div>
+    <div class="cardtable" id="fc-table"><div class="fc-top" id="fc-top"></div><div class="fc-tab" id="fc-tab"></div></div>
+    <div id="fc-result"></div>
+    <details class="explain"><summary>What is recorded?</summary><p>My progress records each <strong>win</strong>, the deal number and the number of <strong>moves</strong>. Your game and deal number are saved on this device.</p></details>
+    <p class="research-link">📚 <a href="games-research.html#cards">What the research says about card games</a>: studies find links, not proof.</p>
+  </div>
+</section>
+
+<section id="g-recall" class="panel" role="tabpanel">
+  <div class="stage">
+    <h2 style="margin-top:0">🃁 Card Recall <span class="pill">working memory · order</span></h2>
+    <p>Cards turn face up one at a time, then face down again. Remember the order. Then tap the same cards, from a shuffled set, in the order you saw them. It starts with 3 cards and adds a card after a correct round, up to 9. After a mistake it takes one away.</p>
+    <p>In <strong>Relaxed</strong> mode you choose how long to look: press <em>Next card</em> when you're ready. <strong>Timed</strong> viewing is optional.</p>
+    <div class="hud"><label class="pace">Viewing <select id="cr-pace"><option value="relaxed">🌿 Relaxed (you press Next card)</option><option value="timed">⏱️ Timed (cards change by themselves)</option></select></label>
+      <label id="cr-speed-wrap">Speed <select id="cr-speed"><option value="2400">Slow</option><option value="1600" selected>Normal</option><option value="1000">Quick</option></select></label>
+      <button class="btn" id="cr-start">▶ Start (6 rounds)</button><span class="pill" id="cr-status">Press Start</span></div>
+    <div id="cr-area"></div>
+    <div id="cr-result"></div>
+    <details class="explain"><summary>What does the score measure?</summary><p>The score is the <strong>longest sequence of cards you put back in exactly the right order</strong> during the 6 rounds. It measures working memory for order in this game, not your memory health.</p></details>
+    <p class="research-link">📚 <a href="games-research.html#sequence">What the research says about sequence and working-memory practice</a>, and <a href="games-research.html#cards">about card games</a>.</p>
+  </div>
+</section>
+
+<section id="g-eights" class="panel" role="tabpanel">
+  <div class="stage">
+    <h2 style="margin-top:0">🂸 Crazy Eights <span class="pill">remembering what's been played</span> <span class="pill ok">untimed</span></h2>
+    <div class="callout"><strong>Rules.</strong> You and the computer each get 7 cards. On your turn, play a card that matches the <strong>suit</strong> or the <strong>number</strong> of the top card. An <strong>8 is wild</strong>: you can play it any time, and then you choose the suit. If you can't play, tap <strong>Draw</strong> — you keep drawing until you get a card you can play, or the stock runs out, and then your turn passes. The first to get rid of all their cards wins. No clock.</div>
+    <p>Try to remember which cards have been played. The "cards played" helper is off unless you turn it on.</p>
+    <div class="hud"><label>Computer <select id="ce-level"><option value="easy">Easy (plays any card that fits)</option><option value="normal">Normal (saves its 8s)</option></select></label>
+      <label><input type="checkbox" id="ce-helper-on"> Show cards played</label>
+      <button class="btn" id="ce-new">▶ New game</button><button class="btn ghost" id="ce-undo">↶ Undo</button><button class="btn teal" id="ce-draw">🂠 Draw</button>
+      <span class="pill" id="ce-status">–</span></div>
+    <p id="ce-msg" class="pill" aria-live="polite"></p>
+    <div class="cardtable">
+      <div class="ce-cpu" id="ce-cpu"></div>
+      <div class="ce-pile" id="ce-pile"></div>
+      <div class="ce-suits" id="ce-suits" hidden><span><strong>Choose a suit:</strong></span><button type="button" data-s="0">♠ Spades</button><button type="button" class="red" data-s="1">♥ Hearts</button><button type="button" class="red" data-s="2">♦ Diamonds</button><button type="button" data-s="3">♣ Clubs</button></div>
+      <p class="small" style="color:#fff;text-align:center;margin:.4rem 0">Your cards</p>
+      <div class="ce-hand" id="ce-hand"></div>
+    </div>
+    <div class="ce-helper" id="ce-helper" hidden></div>
+    <div id="ce-result"></div>
+    <details class="explain"><summary>What is recorded?</summary><p>My progress records whether you <strong>won</strong>, the computer's level, how many cards were played, and how many cards were left in your hand. If nobody can play and there are no cards left to draw, the player with fewer cards wins.</p></details>
+    <p class="research-link">📚 <a href="games-research.html#cards">What the research says about card games</a>: studies find links, not proof.</p>
+  </div>
+</section>
+
 <section id="g-simon" class="panel" role="tabpanel">
   <div class="stage">
     <h2 style="margin-top:0">🎵 Simon Tones <span class="pill">sequence memory · sound</span></h2>
@@ -224,5 +299,6 @@
 <script src="js/games.js"></script>
 <script src="js/games2.js"></script>
 <script src="js/games3.js"></script>
+<script src="js/games4.js"></script>
 </body>
 </html>
