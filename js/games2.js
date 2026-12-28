@@ -169,13 +169,14 @@ srRender();
 document.addEventListener("tabchange",e=>{if(e.detail==="g-spaced")srRender();if(e.detail==="g-progress")pgRender();});
 
 /* ======================= PROGRESS ======================= */
-const PG=[["game.cross","✏️ Crossword","% of letters solved without reveals"],["game.spaced","🗂️ Spaced Recall","% recalled right first time"],["game.match","🃏 Picture Pairs","moves (fewer is better)"]];
+const PG=[["game.cross","✏️ Crossword","% of letters solved without reveals"],["game.spaced","🗂️ Spaced Recall","% recalled right first time"],["game.match","🃏 Picture Pairs","moves (fewer is better)"],["game.faces","🙂 Faces and Names","average % of names recalled"],["game.split","⚡ Split Attention","% of pictures with both answers right"],["game.sudoku","🔢 Mini Sudoku","% of squares filled without hints"]];
 function pgRender(){const rows=[];
   $("#pg-summary").innerHTML=PG.map(([k,n,u])=>{const l=Store.get("log."+k,[]);l.forEach(e=>rows.push([e.t,n,e.label]));
     const last=l.slice(-10);const spark=last.length?`<div class="spark">${last.map(e=>{const v=k==="game.match"?Math.max(8,100-e.score*3):e.score;return `<span style="height:${Math.max(6,Math.min(100,v))}%" title="${esc(e.label)}"></span>`;}).join("")}</div>`:"";
     return `<div class="card teal"><h3 style="margin-top:0">${n}</h3><div class="stat">${l.length}</div><p class="small">game${l.length===1?"":"s"} completed${l.length?` · last: ${esc(l[l.length-1].label)}`:""}</p>${spark}<p class="small muted">Score = ${u}</p></div>`;}).join("");
   rows.sort((a,b)=>b[0]-a[0]);
   $("#pg-body").innerHTML=rows.length?rows.slice(0,40).map(r=>`<tr><td>${r[1]}</td><td>${U.fmtDate(r[0])}</td><td>${esc(r[2])}</td></tr>`).join(""):'<tr><td colspan="3" class="muted">No games finished yet.</td></tr>';}
-$("#pg-clear").onclick=()=>{if(confirm("Clear the game history for Crossword, Spaced Recall and Picture Pairs? (Your Spaced Recall items are kept.)")){PG.forEach(([k])=>Store.set("log."+k,[]));pgRender();toast("Game history cleared");}};
+$("#pg-clear").onclick=()=>{if(confirm("Clear the game history for Crossword, Spaced Recall, Picture Pairs, Faces and Names, Split Attention and Mini Sudoku? (Your Spaced Recall items are kept.)")){PG.forEach(([k])=>Store.set("log."+k,[]));pgRender();toast("Game history cleared");}};
 pgRender();
+window.__pgRender=pgRender;
 })();

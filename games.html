@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Memory games with sound — Memory for Life</title>
-<meta name="description" content="Free, untimed memory games for older adults: crosswords, spaced recall for names and facts, picture-pair matching, plus Simon tones, Simon tones, What Changed, Grocery List, Pattern Grid and N-Back, with levels, sounds and saved scores.">
+<meta name="description" content="Free, untimed memory games for older adults: crosswords, spaced recall for names and facts, picture-pair matching, faces and names, split attention, mini Sudoku, plus Simon tones, What Changed, Grocery List, Pattern Grid and N-Back, with levels, sounds and saved scores.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -12,8 +12,8 @@
 <main id="main">
 <section class="page-hero">
   <h1>🎮 Memory games</h1>
-  <p>Six games that exercise different kinds of memory. Pick a level, turn the sound on 🔊, and play a few rounds each day. Your best scores are saved on this device.</p>
-  <p class="pace-note">🌿 <strong>Every game starts in Relaxed pace</strong>: no clocks, and you study until you're ready. Switch any game to ⏱️ <strong>Timed</strong> if you want a challenge. Best scores are kept separately for each pace.</p>
+  <p>Nine games that exercise different kinds of memory. Pick a level, turn the sound on 🔊, and play a few rounds each day. Your best scores are saved on this device.</p>
+  <p class="pace-note">🌿 <strong>Every game starts in Relaxed pace</strong>: no clocks, and you study until you're ready. Switch any game to ⏱️ <strong>Timed</strong> if you want a challenge. Best scores are kept separately for each pace. The one exception is ⚡ <strong>Split Attention</strong>, which is timed by design — but it starts slowly, adjusts to you, and never times your answers.</p>
   <p class="small muted">Games are a fun way to stay mentally active. Research suggests the benefits of brain training are mostly for the skills you practise, so mix games with exercise, social time and learning new things. <a href="games-research.html">📚 See what the research says about each game type →</a></p>
 </section>
 
@@ -22,6 +22,9 @@
   <button class="tab featured" role="tab" aria-selected="true" aria-controls="g-cross">✏️ Crossword</button>
   <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-spaced">🗂️ Spaced Recall</button>
   <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-match">🃏 Picture Pairs</button>
+  <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-faces">🙂 Faces and Names</button>
+  <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-split">⚡ Split Attention</button>
+  <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-sudoku">🔢 Mini Sudoku</button>
   <button class="tab featured" role="tab" aria-selected="false" aria-controls="g-progress">📈 My progress</button>
   <span class="tab-sep" aria-hidden="true">More games:</span>
   <button class="tab" role="tab" aria-selected="false" aria-controls="g-simon">🎵 Simon Tones</button>
@@ -104,6 +107,55 @@
   </div>
 </section>
 
+
+<section id="g-faces" class="panel" role="tabpanel">
+  <div class="stage">
+    <h2 style="margin-top:0">🙂 Faces and Names <span class="pill">faces · names · recall</span> <span class="pill ok">untimed</span></h2>
+    <p>Meet some new people. Each illustrated face comes with a first name and a short clue, such as “plays the violin”. Study them for as long as you like. Then you'll see each face again and say who it is — right away, and once more after a short break.</p>
+    <div class="hud"><label>Level <select id="fn-level"><option value="easy">Easy · 4 faces, pick the name</option><option value="medium">Medium · 8 faces, pick the name</option><option value="hard">Hard · 12 faces, type the name</option></select></label>
+      <button class="btn" id="fn-start">▶ Start</button></div>
+    <div id="fn-area"></div>
+    <div id="fn-result"></div>
+    <details class="explain"><summary>What does the score measure?</summary><p>You get two scores: how many names you remembered <strong>right after studying</strong>, and how many you remembered <strong>after a short break</strong>. The overall score is the average of the two, as a percentage. On Easy and Medium you pick the name from a few choices; on Hard you type it, which is more demanding. The faces are simple drawings made for this site, not photos of real people. This is a practice game, not a test of memory health.</p></details>
+    <p class="research-link">📚 <a href="games-research.html#faces">What the research says about remembering faces and names</a>.</p>
+  </div>
+</section>
+
+<section id="g-split" class="panel" role="tabpanel">
+  <div class="stage">
+    <h2 style="margin-top:0">⚡ Split Attention <span class="pill">divided attention · visual speed</span> <span class="pill warn">⏱️ timed by design</span></h2>
+    <div class="callout"><strong>A gentle start.</strong> This game is <strong>timed by design</strong>: a picture flashes briefly, because noticing things quickly is the skill it practises. It always starts slowly — on Easy the picture stays for 1½ seconds — and it adjusts itself: a little quicker after a correct answer, a little longer after a mistake. <strong>Answering is never timed.</strong> Take as long as you like once the picture has gone. You can stop at any time.</div>
+    <p>Look at the <strong>+</strong> in the middle. A <strong>car</strong> or a <strong>truck</strong> appears there for a moment, and at the same time a <strong>yellow ◆ sign</strong> appears somewhere near the edge. Afterwards, say which vehicle it was and tap where the sign was.</p>
+    <div class="hud"><label>Level <select id="sa-level"><option value="easy">Easy · 8 pictures, starts at 1.5 s</option><option value="medium">Medium · 10 pictures, some grey triangles</option><option value="hard">Hard · 12 pictures, more grey triangles</option></select></label>
+      <button class="btn" id="sa-start">▶ Start</button><span class="pill" id="sa-trial">–</span><span class="pill" id="sa-speed">–</span></div>
+    <p id="sa-msg" class="pill" aria-live="polite">Press Start</p>
+    <div class="sa-field" id="sa-field" aria-label="Split Attention picture"><div class="sa-center"><span class="plus">+</span></div></div>
+    <div id="sa-answer"></div>
+    <div id="sa-result"></div>
+    <details class="explain"><summary>What does the score measure?</summary><p>A picture counts only if <strong>both</strong> answers are right: the vehicle in the middle and the place of the sign. The score is the percentage of pictures where both were right. The results also show the shortest flash you answered correctly. On Medium and Hard, grey triangles appear as distractions, so you have to pick out the yellow sign. This game is modelled on “divided attention” speed exercises; it is not a vision test or a driving test.</p></details>
+    <p class="research-link">📚 <a href="games-research.html#speed">What the research says about speed and divided-attention training</a>: the ACTIVE trial's 20-year follow-up, and its limits.</p>
+  </div>
+</section>
+
+<section id="g-sudoku" class="panel" role="tabpanel">
+  <div class="stage">
+    <h2 style="margin-top:0">🔢 Mini Sudoku <span class="pill">logic · attention</span> <span class="pill ok">untimed</span></h2>
+    <p>Fill the grid so that every row, every column and every outlined box contains each number once. Start with a small 4×4 grid, then try 6×6 and the classic 9×9. Tap a square, then tap a number on the pad. There is no timer, and your puzzle is saved on this device so you can come back to it.</p>
+    <div class="hud"><label>Grid <select id="sdk-size"><option value="4">4×4 (numbers 1–4)</option><option value="6">6×6 (numbers 1–6)</option><option value="9">9×9 (numbers 1–9)</option></select></label>
+      <label>Level <select id="sdk-diff"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+      <button class="btn" id="sdk-new">▶ New puzzle</button><span class="pill" id="sdk-status">–</span></div>
+    <div class="sdk-wrap">
+      <div class="sdk-grid" id="sdk-grid" role="grid"></div>
+      <div class="sdk-side"><div class="sdk-pad" id="sdk-pad" aria-label="Number pad"></div>
+        <div class="btn-row"><button class="btn teal" id="sdk-check">✔ Check</button><button class="btn ghost" id="sdk-hint">💡 Hint</button><button class="btn ghost" id="sdk-undo">↶ Undo</button><button class="btn ghost" id="sdk-restart">↺ Restart</button></div>
+        <p class="small muted">Every puzzle has exactly one solution. Shaded squares are given and can't be changed. Checking is free; Hint fills in one correct number.</p></div>
+    </div>
+    <div id="sdk-result"></div>
+    <details class="explain"><summary>What does the score measure?</summary><p>Your score is the <strong>percentage of empty squares you filled in yourself</strong>, without using Hint. Checking your answers doesn't lower it. Sudoku exercises logic, keeping possibilities in mind, and attention. It's a measure of how this puzzle went, not a test of memory health.</p></details>
+    <p class="research-link">📚 <a href="games-research.html#sudoku">What the research says about Sudoku and number puzzles</a>: a large study that found a link, not proof.</p>
+  </div>
+</section>
+
 <section id="g-simon" class="panel" role="tabpanel">
   <div class="stage">
     <h2 style="margin-top:0">🎵 Simon Tones <span class="pill">sequence memory · sound</span></h2>
@@ -171,5 +223,6 @@
 <script src="js/common.js"></script>
 <script src="js/games.js"></script>
 <script src="js/games2.js"></script>
+<script src="js/games3.js"></script>
 </body>
 </html>
